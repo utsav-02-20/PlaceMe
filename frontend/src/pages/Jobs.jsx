@@ -40,15 +40,19 @@ export default function Jobs() {
           <p className="muted">
             Min CGPA: {j.minCgpa ?? '-'} · CTC: ₹{j.ctcLakhs ?? '-'}L
           </p>
-          {token && role === 'STUDENT' && (
-            <button onClick={() => apply(j.id)}>Apply</button>
-          )}
-          {token && (role === 'RECRUITER' || role === 'ADMIN') && (
-            <Link to={`/jobs/${j.id}/applicants`} className="btn"
-                  style={{ display: 'inline-block' }}>
-              View applicants
+          <div className="row" style={{ flexWrap: 'wrap' }}>
+            {token && role === 'STUDENT' && (
+              <button onClick={() => apply(j.id)}>Apply</button>
+            )}
+            <Link to={`/analyzer/${j.id}`} className="btn btn-secondary">
+              Analyze Resume
             </Link>
-          )}
+            {token && (role === 'RECRUITER' || role === 'ADMIN') && (
+              <Link to={`/jobs/${j.id}/applicants`} className="btn">
+                View applicants
+              </Link>
+            )}
+          </div>
         </div>
       ))}
     </div>

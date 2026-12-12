@@ -8,9 +8,17 @@ export default function Home() {
         <h1>PlaceMe</h1>
         <p className="muted">Campus 2 Corporate · Training Placement Portal</p>
         <p>Browse open roles, apply with a click, and track your journey from campus to corporate.</p>
-        <Link to="/jobs" className="btn" style={{ display: 'inline-block', marginTop: 10 }}>
-          View jobs
-        </Link>
+        <div className="row" style={{ justifyContent: 'center', marginTop: 14, flexWrap: 'wrap' }}>
+          <Link to="/jobs" className="btn">
+            View jobs
+          </Link>
+          <Link to="/analyzer" className="btn btn-secondary">
+            AI Resume Analyzer
+          </Link>
+          <Link to="/readiness" className="btn btn-secondary">
+            Placement Readiness
+          </Link>
+        </div>
       </div>
     </div>
   );
